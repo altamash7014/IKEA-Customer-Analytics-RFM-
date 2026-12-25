@@ -6,272 +6,118 @@ End-to-end customer analytics project using SQL Server, Python, and Power BI, fe
 
 # IKEA Gifting – Customer Analytics & RFM Segmentation
 
-**An End-to-End Data Analytics Project Using SQL Server, Python, and Power BI**
-
----
-
 ## Project Overview
 
-This project focuses on customer analytics and segmentation for a fictional e-commerce business, **IKEA Gifting**. The objective is to analyze transactional data, understand customer purchasing behaviour, identify high-value customers, and evaluate customer churn patterns.
+This project focuses on analyzing retail transaction data to understand customer purchasing behaviour, identify valuable customer segments, evaluate customer churn, and derive business insights through interactive dashboards.
 
-The project follows an end-to-end data analytics workflow, starting with data preparation and SQL-based data processing, followed by Python-based analysis and RFM customer segmentation, and finally developing an interactive Power BI dashboard to present business insights.
+The project follows an end-to-end data analytics workflow using SQL Server, Python, Google Colab, and Power BI.
 
-The analysis uses the RFM (Recency, Frequency, and Monetary) framework to classify customers into meaningful segments and understand their contribution to business revenue.
+## Objectives
 
-## Business Problem
-
-The business needs a better understanding of its customer base, purchasing patterns, and revenue contribution.
-
-Without structured customer segmentation, it becomes difficult to identify valuable customers, recognize customers who may be at risk of leaving, and develop targeted retention strategies.
-
-This project addresses these challenges through customer-level analysis and interactive business intelligence reporting.
-
-## Project Objectives
-
-- Analyze customer purchasing behaviour using transactional data.
-- Calculate Recency, Frequency, and Monetary values for each customer.
-- Assign RFM scores to evaluate customer value.
-- Segment customers into meaningful behavioural groups.
-- Identify inactive customers using a 90-day inactivity threshold.
-- Analyze revenue contribution across different customer segments.
-- Examine customer and revenue trends across months, quarters, and years.
-- Develop an interactive Power BI dashboard for business reporting.
-
-## Dataset
-
-**Dataset:** Online Retail II
-
-**Source:** UCI Machine Learning Repository
-
-**Dataset Link:** https://archive.ics.uci.edu/dataset/502/online+retail+ii
-
-The dataset contains anonymized transactional records from a UK-based online retailer selling giftware and other products.
-
-The data includes transaction-level information such as:
-
-- Invoice
-- Stock Code
-- Product Description
-- Quantity
-- Invoice Date
-- Unit Price
-- Customer ID
-- Country
-
-These attributes were used to prepare the data for customer-level analysis, revenue calculations, and RFM segmentation.
+- Analyze retail transactions and customer purchasing patterns.
+- Perform customer segmentation using RFM (Recency, Frequency, Monetary) analysis.
+- Identify potentially churned customers based on purchase inactivity.
+- Evaluate revenue contribution and customer performance across segments.
+- Develop an interactive dashboard to support data-driven business decisions.
 
 ## Tools & Technologies
 
-| Technology | Purpose |
-|---|---|
-| SQL Server Express | Database management and data processing |
-| SQL Server Management Studio (SSMS) | SQL queries and data exploration |
-| Python | Data analysis and customer segmentation |
-| Pandas | Data manipulation and transformation |
-| Google Colab | Python notebook environment |
-| Power BI Desktop | Interactive dashboard development |
-| DAX | Business metrics and calculations |
-| Excel | Exporting the enriched dataset for Power BI |
+- **Database:** SQL Server 2025 Express
+- **SQL Environment:** SQL Server Management Studio (SSMS 22)
+- **Programming Language:** Python
+- **Python Environment:** Google Colab
+- **Libraries:** Pandas
+- **Data Visualization:** Microsoft Power BI Desktop
+- **Data Formats:** ZIP, SQL, Excel
+- **Version Control:** GitHub
 
 ## Project Workflow
 
-### 1. SQL – Data Preparation and Exploration
+### 1. Dataset Collection
 
-SQL Server was used to work with the transactional dataset and prepare the data for further analysis.
+Collected the original IKEA Gifting dataset (`IKEA Gifting Dataset.zip`) as the starting point for the analysis.
 
-The SQL stage involved working with transaction records, preparing relevant fields, and performing data exploration and validation.
+### 2. SQL-Based Data Cleaning and Preparation
 
-The objective was to create a structured dataset suitable for customer-level analysis in Python.
+- Imported the original dataset into SQL Server.
+- Used SSMS to write and execute SQL queries for data exploration, cleaning, and preparation.
+- Generated the cleaned transaction dataset, `retail_cleaned`, for further analysis.
 
-### 2. Python – Data Analysis and RFM Segmentation
+### 3. Python-Based Customer Analytics
 
-Python and Pandas were used to perform customer-level analysis.
+- Imported `retail_cleaned` into Google Colab.
+- Used Python and Pandas for data processing and customer-level aggregation.
+- Calculated Recency, Frequency, and Monetary values for individual customers.
+- Applied RFM scoring on a scale of 1–5.
+- Classified customers into six segments:
+  - Champions
+  - Loyal
+  - At Risk
+  - New
+  - Needs Attention
+  - Lost
+- Identified churned customers using a 90-day purchase inactivity threshold.
+- Integrated customer-level RFM metrics and segmentation results with transaction-level data.
+- Exported the final enriched dataset as `ecommerce_dashboard_data.xlsx`.
 
-The RFM methodology was implemented using three key metrics:
+### 4. Power BI Dashboard Development
 
-- **Recency:** Number of days since the customer's most recent purchase.
-- **Frequency:** Number of purchases made by the customer.
-- **Monetary:** Total revenue generated by the customer.
+Imported the final enriched dataset into Power BI Desktop and developed a three-page interactive dashboard.
 
-Each customer was assigned a score from 1 to 5 for each RFM dimension.
+**Dashboard Pages:**
 
-The Recency score was reversed so that customers with more recent purchases received higher scores, while Frequency and Monetary scores increased with purchasing activity and spending.
+**Home**
+- Project introduction and navigation.
+- Definitions of Recency, Frequency, Monetary, and Churn.
 
-### 3. Customer Segmentation
+**Business Overview**
+- Total Customers, Total Revenue, Average Customer Value, and Churn Percentage.
+- Revenue and customer distribution across segments.
+- Monthly, quarterly, and yearly performance trends.
+- Interactive filters for time period, country, customer segment, and churn status.
 
-Based on the RFM scores, customers were classified into six segments:
+**RFM Analysis**
+- Customer distribution across RFM segments.
+- Segment-wise revenue and average RFM scores.
+- Average customer value by segment.
+- Churn analysis across different time periods.
 
-| Customer Segment | Description |
+## Key Analytical Concepts
+
+| Concept | Description |
 |---|---|
-| Champions | Recent, frequent, and high-value customers |
-| Loyal | Customers with consistent purchasing activity |
-| At Risk | Previously active customers showing signs of inactivity |
-| New | Recently acquired customers with limited purchase history |
-| Needs Attention | Customers requiring additional engagement |
-| Lost | Customers with low recency and purchasing activity |
-
-This segmentation helps evaluate customer behaviour and identify groups that may require different retention strategies.
-
-### 4. Churn Identification
-
-A churn flag was created using a 90-day inactivity threshold.
-
-Customers with more than 90 days since their last purchase were classified as churned.
-
-The resulting `Is_Churn` field was used for churn analysis and reporting in Power BI.
-
-### 5. Data Integration and Export
-
-After calculating RFM scores and assigning customer segments, the customer-level analysis was merged back with the transaction-level dataset using `CustomerID`.
-
-Additional fields were created:
-
-- **Revenue:** Quantity × Price
-- **InvoiceMonth:** Monthly period derived from InvoiceDate
-- **RFM Scores:** Recency, Frequency, and Monetary scores
-- **Segment:** Customer segment classification
-- **Is_Churn:** Customer inactivity flag
-
-The enriched dataset was exported to Excel as:
-
-`ecommerce_dashboard_data.xlsx`
-
-This file was subsequently used as the data source for the Power BI dashboard.
-
-## Power BI Dashboard
-
-The Power BI report consists of three interactive pages designed to provide an overview of business performance and a deeper understanding of customer behaviour.
-
-### Page 1 – Home
-
-The landing page provides an introduction to the project and acts as the main navigation interface.
-
-**Key elements:**
-- Project title and branding.
-- Navigation to Business Overview.
-- Navigation to RFM Analysis.
-- Definitions of key business metrics, including Recency, Frequency, Monetary, Churn Percentage, and Customer Value.
-
-### Page 2 – Business Overview
-
-This page provides a high-level view of customer and revenue performance.
-
-**Key Performance Indicators:**
-- Total Customers
-- Total Revenue
-- Average Customer Value
-- Churn Percentage
-
-**Visualizations:**
-- Total Revenue by Segment.
-- Revenue Retention by Segment.
-- Total Revenue by Year.
-- Total Revenue by Quarter.
-- Total Revenue by Month.
-
-**Interactive Filters:**
-- Month
-- Quarter
-- Year
-- Country
-- Segment
-- Churn Status
-
-### Page 3 – RFM Analysis
-
-This page provides a detailed view of customer segmentation and segment-level performance.
-
-**Visualizations:**
-- Segment Performance Summary.
-- Average Customer Value by Segment.
-- Churned Percentage by Year.
-- Churned Percentage by Quarter.
-- Churned Percentage by Month.
-
-The segment performance table includes customer counts, total revenue, and average Recency, Frequency, and Monetary scores.
-
-This page helps compare customer segments and understand their contribution to overall business performance.
-
-## Dashboard Preview
-
-The report uses a custom **Scandi Blue Yellow** Power BI theme, featuring blue, yellow, white, and dark grey elements to maintain a consistent visual identity.
-
-The dashboard also includes page navigation, interactive slicers, KPI cards, and time-based trend analysis.
-
-## Key Metrics and Observations
-
-The current dashboard displays the following headline figures:
-
-| Metric | Dashboard Value |
-|---|---:|
-| Total Customers | 5,881 |
-| Total Revenue | $17M |
-| Average Customer Value | $2.95K |
-| Churn Percentage | 51% |
-
-These figures represent the current dashboard output and may change if the underlying dataset or calculations are updated.
-
-The segment analysis also highlights differences in customer counts, revenue contribution, and average RFM scores across the six customer groups.
+| Recency | Days since a customer's last purchase |
+| Frequency | Number of purchases made by a customer |
+| Monetary | Total spending by a customer |
+| RFM Segmentation | Customer classification based on RFM scores |
+| Churn Identification | Customers with more than 90 days of purchase inactivity |
 
 ## Repository Structure
-
-The project files can be organized as follows:
 
 ```text
 IKEA-Gifting-Customer-Analytics/
 │
-├── 01_SQL/
-│   └── SQL_Scripts.sql
-│
-├── 02_Python/
-│   └── RFM_Analysis.ipynb
-│
-├── 03_PowerBI/
-│   └── IKEA_Customer_Analytics.pbix
-│
-├── 04_Dataset/
-│   └── ecommerce_dashboard_data.xlsx
-│
-├── 05_Dashboard_Screenshots/
-│   ├── Home.png
-│   ├── Business_Overview.png
-│   └── RFM_Analysis.png
+├── 01_Dataset/
+├── 02_SQL/
+├── 03_Cleaned_Data/
+├── 04_Python/
+├── 05_Final_Dataset/
+├── 06_PowerBI/
+├── 07_Dashboard_Screenshots/
 │
 └── README.md
 ```
 
-*The folder and file names above represent a suggested repository structure; adjust them to match the files actually uploaded.*
+*The folders contain the original dataset, SQL scripts, cleaned data, Google Colab notebook, final enriched dataset, Power BI report, and dashboard screenshots, respectively.*
 
-## How to Reproduce the Project
+## Project Outcome
 
-1. Download the Online Retail II dataset from the UCI Machine Learning Repository.
-2. Import the transactional data into SQL Server.
-3. Execute the SQL scripts to prepare and explore the data.
-4. Load the prepared data into Google Colab.
-5. Perform customer-level analysis using Python and Pandas.
-6. Calculate RFM metrics and assign customer scores.
-7. Classify customers into six segments.
-8. Apply the 90-day inactivity threshold to identify churned customers.
-9. Merge the customer-level RFM results with the transaction-level data.
-10. Export the enriched dataset to Excel.
-11. Import the Excel dataset into Power BI Desktop.
-12. Apply the custom Scandi Blue Yellow theme and develop the three-page interactive dashboard.
-
-## Disclaimer
-
-IKEA Gifting is a fictional business name used solely for educational and portfolio purposes. This project is not affiliated with, endorsed by, or representative of the actual IKEA corporation.
-
-The analysis is based on publicly available, anonymized transactional data. All reported metrics and findings are derived from the project's analytical outputs and should not be interpreted as actual IKEA business performance.
+Developed an end-to-end customer analytics solution integrating SQL-based data preparation, Python-driven RFM segmentation, churn identification, and interactive Power BI visualization to evaluate customer behaviour and retail business performance.
 
 ## Acknowledgement
 
-This project was developed as part of my learning journey in SQL, Python, and Power BI, with guidance from publicly available learning resources and tutorials.
+This project was implemented by following an existing educational project workflow and adapting it to my implementation environment, including Google Colab for Python-based analysis.
 
-The objective was to understand and implement an end-to-end analytics workflow, from transactional data preparation to customer segmentation and interactive business intelligence reporting.
+## Dataset Reference
 
----
-
-**Technologies:** SQL Server | Python | Pandas | Google Colab | Power BI | DAX | Excel
-
-**Project Domain:** Data Analytics | Customer Analytics | RFM Analysis | Business Intelligence
-
+The original dataset and its usage details should be referenced in the repository according to the source from which the data was obtained.
